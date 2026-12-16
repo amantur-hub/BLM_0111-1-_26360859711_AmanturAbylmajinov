@@ -49,7 +49,7 @@ Değerler ders kitaplarındaki oda sıcaklığı yaklaşık değerleridir. Suyun
 src/isi_simulatoru_deney
 README
 .gitattributes
-
+Rapor AvP Proje.pdf
 
 - Malzeme bilgileri `struct` olmadan, aynı indisli **paralel dizilerde** tutulur (`malzeme`, `c`, `rho`, `alfa`, `k`).
 - Dizi elemanlarına yalnızca **pointer aritmetiği** ile erişilir (`*(c + i)`); diziler ve girdiler fonksiyonlara pointer olarak gönderilir.
