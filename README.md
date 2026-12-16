@@ -2,7 +2,7 @@
 
 # Isıl Deney Simülasyonu (C)
  
-Bursa Teknik Üniversitesi · Bilgisayar Mühendisliği · **Algoritmalar ve Programlama** proje ödevi (2026-2027 Güz)
+Bilgisayar Mühendisliği, Algoritmalar ve Programlama, proje ödevi
  
 Bir malzeme mühendisinin laboratuvarda **sekiz farklı malzeme** üzerinde **dokuz ısıl deney** yapmasını taklit eden,
 yalnızca **C dili** ile yazılmış, **konsol tabanlı** bir simülasyondur. Grafik arayüz ya da harici kütüphane kullanılmaz.
@@ -43,3 +43,23 @@ Değerler ders kitaplarındaki oda sıcaklığı yaklaşık değerleridir. Suyun
 | 5 | Kurşun | 128 | 11340 | 29·10⁻⁶ | 35 |
 | 6 | Titanyum | 523 | 4510 | 8.6·10⁻⁶ | 22 |
 | 7 | Cam | 840 | 2500 | 9·10⁻⁶ | 1.0 |
+
+# Kodun Yapısı
+
+src/isi_simulatoru_deney
+README
+.gitattributes
+
+
+- Malzeme bilgileri `struct` olmadan, aynı indisli **paralel dizilerde** tutulur (`malzeme`, `c`, `rho`, `alfa`, `k`).
+- Dizi elemanlarına yalnızca **pointer aritmetiği** ile erişilir (`*(c + i)`); diziler ve girdiler fonksiyonlara pointer olarak gönderilir.
+- Her deneyde 8 elemanlı sonuç dizisi `malloc` ile ayrılır, `NULL` kontrolü yapılır ve yazdırma bitince `free` ile serbest bırakılır.
+- En yüksek / en düşük malzeme tek bir ortak fonksiyonla bulunur: `enBuyukEnKucuk(const double *sonuc, int n, int *maxI, int *minI)`.
+- Negatif girilemeyecek değerler (kütle, uzunluk, alan, hacim, kalınlık, güç) üçlü operatör (`?:`) ile mutlak değere çevrilir.
+- Sıfıra bölme oluşturacak girişlerde (Deney 2: m = 0, Deney 7: d = 0, Deney 8: P = 0, Deney 9: m₁ = m₂ = 0) uyarı verilir ve değer yeniden istenir.
+- Menü dışı seçimde ve sayı yerine harf girilmesinde program uyarı verip yeniden sorar.
+
+## Bilgi
+ 
+- Hazırlayan: Amantur Abylmajinov - 26360859711
+- Ders: Algoritmalar ve Programlama, Bilgisayar Mühendisliği
